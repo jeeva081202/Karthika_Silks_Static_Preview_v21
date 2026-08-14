@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Wishlist | Karthika Silks</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="top-strip">Free Shipping on Prepaid Orders &nbsp;|&nbsp; Handloom Sarees, Delivered With Care</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo-box">
+      <img src="images/logo.png" alt="Karthika Silks" class="logo-img">
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="has-dropdown">
+          <a href="shop.html">Sarees</a>
+          <ul class="dropdown">
+            <li><a href="shop.html?category=Cotton%20Sarees">Cotton Sarees</a></li>
+            <li><a href="shop.html?category=Silk%20Sarees">Silk Sarees</a></li>
+            <li><a href="shop.html?category=Tissue%20Sarees">Tissue Sarees</a></li>
+            <li><a href="shop.html?category=Mageshwari%20Cotton%20Sarees">Mageshwari Cotton Sarees</a></li>
+            <li><a href="shop.html?category=Silk%20Cotton%20Sarees">Silk Cotton Sarees</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#newarrivals">New Arrival</a></li>
+        <li class="has-dropdown">
+          <a href="shop.html">Price</a>
+          <ul class="dropdown">
+            <li><a href="shop.html?max=500">Under ₹500</a></li>
+            <li><a href="shop.html?max=600">Under ₹600</a></li>
+            <li><a href="shop.html?max=700">Under ₹700</a></li>
+            <li><a href="shop.html?max=800">Under ₹800</a></li>
+            <li><a href="shop.html?max=999">Under ₹999</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="wishlist.html" class="icon-btn active-icon" title="Wishlist">
+        <svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M12 21s-7.5-4.6-10-9.1C.6 8.7 2.1 5 5.6 5c2 0 3.5 1.1 4.4 2.6C10.9 6.1 12.4 5 14.4 5c3.5 0 5 3.7 3.6 6.9C19.5 16.4 12 21 12 21z"/></svg>
+        <span class="icon-label">Wishlist</span>
+        <span class="cart-count wishlist-count">0</span>
+      </a>
+      <a href="account.html" class="icon-btn account-icon" title="My Account">
+        <svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></svg>
+        <span class="icon-label">Account</span>
+      </a>
+      <a href="cart.html" class="icon-btn cart-btn" title="Cart">
+        <svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M7 4h-2l-1 2h2l3.6 7.6-1.3 2.4c-.2.4 0 .9.4 1.1.1.1.3.1.4.1h12v-2h-11l1-2h7.5c.4 0 .7-.2.9-.6l3.6-6.5c.2-.4-.1-.9-.5-.9h-13.9zm2 15a2 2 0 1 0 2 2 2 2 0 0 0-2-2zm10 0a2 2 0 1 0 2 2 2 2 0 0 0-2-2z"/></svg>
+        <span class="icon-label">Cart</span>
+        <span class="cart-count">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="products" style="padding-top:40px;">
+  <div class="container">
+    <h2 class="section-title" style="text-align:left;">My Wishlist</h2>
+    <div class="product-grid" id="wishlistGrid"></div>
+    <p id="wishlistEmpty" class="empty-msg" style="display:none;">Your wishlist is empty. <a href="shop.html">Browse sarees</a> and tap the heart icon to save your favourites.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid" style="grid-template-columns:1fr;text-align:center;">
+    <div class="footer-col"><p>&copy; 2026 Karthika Silks. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script src="js/shop.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  (function () {
+    const h = document.getElementById('siteHeader');
+    if (!h) return;
+    function setHH() { document.documentElement.style.setProperty('--header-h', h.offsetHeight + 'px'); }
+    setHH();
+    window.addEventListener('resize', setHH);
+    window.addEventListener('load', setHH);
+  })();
+
+  const hamburger = document.getElementById('hamburger');
+  const mainNav = document.getElementById('mainNav');
+  hamburger.addEventListener('click', function () { mainNav.classList.toggle('open'); hamburger.classList.toggle('open'); });
+
+  const siteHeader = document.getElementById('siteHeader');
+  if (siteHeader) {
+    window.addEventListener('scroll', function () { siteHeader.classList.toggle('scrolled', window.scrollY > 40); });
+  }
+
+  function render() {
+    const ids = getWishlist();
+    const products = ids.map(function (id) { return getProductById(id); }).filter(Boolean);
+    renderProductGrid('wishlistGrid', products);
+    document.getElementById('wishlistEmpty').style.display = products.length ? 'none' : 'block';
+    document.querySelectorAll('#wishlistGrid [data-animate]').forEach(function (el) {
+      requestAnimationFrame(function () { el.classList.add('in-view'); });
+    });
+  }
+
+  // Re-render if a heart is un-toggled from this page
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.wishlist-heart')) {
+      setTimeout(render, 50);
+    }
+  });
+
+  render();
+});
+</script>
+</body>
+</html>

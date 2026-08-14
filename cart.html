@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart | Karthika Silks</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="top-strip">Free Shipping on Prepaid Orders &nbsp;|&nbsp; Handloom Sarees, Delivered With Care</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo-box">
+      <img src="images/logo.png" alt="Karthika Silks" class="logo-img">
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="has-dropdown">
+          <a href="shop.html">Sarees</a>
+          <ul class="dropdown">
+            <li><a href="shop.html?category=Cotton%20Sarees">Cotton Sarees</a></li>
+            <li><a href="shop.html?category=Silk%20Sarees">Silk Sarees</a></li>
+            <li><a href="shop.html?category=Tissue%20Sarees">Tissue Sarees</a></li>
+            <li><a href="shop.html?category=Mageshwari%20Cotton%20Sarees">Mageshwari Cotton Sarees</a></li>
+            <li><a href="shop.html?category=Silk%20Cotton%20Sarees">Silk Cotton Sarees</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#newarrivals">New Arrival</a></li>
+        <li class="has-dropdown">
+          <a href="shop.html">Price</a>
+          <ul class="dropdown">
+            <li><a href="shop.html?max=500">Under ₹500</a></li>
+            <li><a href="shop.html?max=600">Under ₹600</a></li>
+            <li><a href="shop.html?max=700">Under ₹700</a></li>
+            <li><a href="shop.html?max=800">Under ₹800</a></li>
+            <li><a href="shop.html?max=999">Under ₹999</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="wishlist.html" class="icon-btn" title="Wishlist">
+        <svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M12 21s-7.5-4.6-10-9.1C.6 8.7 2.1 5 5.6 5c2 0 3.5 1.1 4.4 2.6C10.9 6.1 12.4 5 14.4 5c3.5 0 5 3.7 3.6 6.9C19.5 16.4 12 21 12 21z"/></svg>
+        <span class="icon-label">Wishlist</span>
+        <span class="cart-count wishlist-count">0</span>
+      </a>
+      <a href="login.html" class="icon-btn account-icon" title="Login">
+        <svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></svg>
+        <span class="icon-label">Login</span>
+      </a>
+      <a href="cart.html" class="icon-btn cart-btn active-icon" title="Cart">
+        <svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M7 4h-2l-1 2h2l3.6 7.6-1.3 2.4c-.2.4 0 .9.4 1.1.1.1.3.1.4.1h12v-2h-11l1-2h7.5c.4 0 .7-.2.9-.6l3.6-6.5c.2-.4-.1-.9-.5-.9h-13.9zm2 15a2 2 0 1 0 2 2 2 2 0 0 0-2-2zm10 0a2 2 0 1 0 2 2 2 2 0 0 0-2-2z"/></svg>
+        <span class="icon-label">Cart</span>
+        <span class="cart-count">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="cart-section">
+  <div class="container">
+    <h1 class="section-title" style="text-align:left; margin-bottom:30px;">Your Cart</h1>
+
+    <div id="cartEmpty" class="cart-empty" style="display:none;">
+      <p>Your cart is empty.</p>
+      <a href="shop.html" class="btn btn-primary">Continue Shopping</a>
+    </div>
+
+    <div id="cartLayout" class="cart-layout">
+      <div class="cart-items" id="cartItems"></div>
+
+      <aside class="cart-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">₹ 0</span></div>
+        <div class="summary-row discount-row" id="discountRow" style="display:none;">
+          <span>Discount</span><span id="sumDiscount">- ₹ 0</span>
+        </div>
+        <div class="summary-row"><span>Shipping</span><span id="sumShipping">Free</span></div>
+        <hr>
+        <div class="summary-row total-row"><span>Total</span><span id="sumTotal">₹ 0</span></div>
+
+        <div class="coupon-box">
+          <input type="text" id="couponInput" placeholder="Coupon code (try WELCOME10)">
+          <button id="applyCouponBtn" class="btn btn-outline btn-small">Apply</button>
+        </div>
+        <p id="couponMsg" class="coupon-msg"></p>
+
+        <button id="checkoutBtn" class="btn btn-primary btn-full">Proceed to Checkout</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <img src="images/logo.png" alt="Karthika Silks" class="footer-logo">
+      <p>Nesavin Nayam... Paaramabariyathin Perumai...</p>
+      <div class="footer-social">
+        <a href="https://wa.me/919524063679" target="_blank" rel="noopener" class="social-icon" title="WhatsApp"><svg viewBox="0 0 32 32" width="18" height="18"><path fill="currentColor" d="M16 3C9 3 3.4 8.6 3.4 15.6c0 2.4.6 4.6 1.8 6.6L3 29l7-1.9c1.9 1 4 1.6 6 1.6 7 0 12.6-5.6 12.6-12.6C28.6 8.6 23 3 16 3zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.2 1.1 1.1-4.1-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.8C5.1 9.5 10 4.6 16 4.6s10.9 4.9 10.9 11-4.9 10.4-10.9 10.4zm6-8.2c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg></a>
+        <a href="#" target="_blank" rel="noopener" class="social-icon" title="Instagram"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2c2.7 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.46.66.26 1.22.6 1.77 1.15.5.5.86 1.03 1.15 1.77.24.64.41 1.37.46 2.43.05 1.06.06 1.42.06 4.13s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.46 2.43-.26.66-.6 1.22-1.15 1.77-.5.5-1.03.86-1.77 1.15-.64.24-1.37.41-2.43.46-1.06.05-1.42.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.46a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.24-.64-.41-1.37-.46-2.43C2.01 15.06 2 14.7 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.46-2.43.26-.66.6-1.22 1.15-1.77A4.9 4.9 0 0 1 5.44 2.5c.64-.24 1.37-.41 2.43-.46C8.94 2.01 9.3 2 12 2zm0 1.8c-2.65 0-2.99.01-4.03.06-.87.04-1.34.18-1.65.3-.42.16-.71.35-1.02.66-.31.31-.5.6-.66 1.02-.12.31-.26.78-.3 1.65C4.29 8.51 4.28 8.85 4.28 12s.01 3.49.06 4.53c.04.87.18 1.34.3 1.65.16.42.35.71.66 1.02.31.31.6.5 1.02.66.31.12.78.26 1.65.3 1.04.05 1.38.06 4.03.06s2.99-.01 4.03-.06c.87-.04 1.34-.18 1.65-.3.42-.16.71-.35 1.02-.66.31-.31.5-.6.66-1.02.12-.31.26-.78.3-1.65.05-1.04.06-1.38.06-4.53s-.01-3.49-.06-4.53c-.04-.87-.18-1.34-.3-1.65a2.74 2.74 0 0 0-.66-1.02 2.74 2.74 0 0 0-1.02-.66c-.31-.12-.78-.26-1.65-.3C14.99 3.81 14.65 3.8 12 3.8zm0 3.05a5.15 5.15 0 1 1 0 10.3 5.15 5.15 0 0 1 0-10.3zm0 1.8a3.35 3.35 0 1 0 0 6.7 3.35 3.35 0 0 0 0-6.7zm5.36-1.99a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/></svg></a>
+        <a href="#" target="_blank" rel="noopener" class="social-icon" title="Facebook"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M13.5 21v-8.1h2.72l.4-3.15h-3.12V7.75c0-.91.25-1.53 1.56-1.53h1.67V3.4c-.29-.04-1.28-.12-2.44-.12-2.42 0-4.07 1.47-4.07 4.19v2.34H7.5v3.15h2.72V21h3.28z"/></svg></a>
+        <a href="#" target="_blank" rel="noopener" class="social-icon" title="YouTube"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M22.5 6.5a2.8 2.8 0 0 0-1.98-2C18.9 4 12 4 12 4s-6.9 0-8.52.5A2.8 2.8 0 0 0 1.5 6.5C1 8.13 1 12 1 12s0 3.87.5 5.5a2.8 2.8 0 0 0 1.98 2C5.1 20 12 20 12 20s6.9 0 8.52-.5a2.8 2.8 0 0 0 1.98-2c.5-1.63.5-5.5.5-5.5s0-3.87-.5-5.5zM9.75 15.5v-7L15.5 12l-5.75 3.5z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:9524063679">95240 63679</a></li>
+        <li><a href="tel:9943482404">99434 82404</a></li>
+        <li><a href="https://wa.me/919524063679" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 Karthika Silks. All rights reserved.</div>
+</footer>
+
+<button id="backToTop" class="back-to-top" title="Back to top">
+  <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script src="js/shop.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  (function () {
+    const h = document.getElementById('siteHeader');
+    if (!h) return;
+    function setHH() { document.documentElement.style.setProperty('--header-h', h.offsetHeight + 'px'); }
+    setHH();
+    window.addEventListener('resize', setHH);
+    window.addEventListener('load', setHH);
+  })();
+
+  const hamburger = document.getElementById('hamburger');
+  const mainNav = document.getElementById('mainNav');
+  hamburger.addEventListener('click', function () { mainNav.classList.toggle('open'); hamburger.classList.toggle('open'); });
+
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', function () { backToTop.classList.toggle('show', window.scrollY > 500); });
+  backToTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  const siteHeader = document.getElementById('siteHeader');
+  if (siteHeader) {
+    window.addEventListener('scroll', function () { siteHeader.classList.toggle('scrolled', window.scrollY > 40); });
+  }
+
+  let appliedCoupon = null;
+
+  function render() {
+    const items = getCartDetailed();
+    const empty = document.getElementById('cartEmpty');
+    const layout = document.getElementById('cartLayout');
+
+    if (items.length === 0) {
+      empty.style.display = 'block';
+      layout.style.display = 'none';
+      return;
+    }
+    empty.style.display = 'none';
+    layout.style.display = 'grid';
+
+    document.getElementById('cartItems').innerHTML = items.map(function (item) {
+      const p = item.product;
+      return (
+        '<div class="cart-item" data-id="' + p.id + '" data-color="' + item.color + '">' +
+          '<div class="cart-item-thumb ' + p.pattern + '"></div>' +
+          '<div class="cart-item-info">' +
+            '<a href="product.html?id=' + p.id + '" class="cart-item-name">' + p.name + '</a>' +
+            '<p class="cart-item-color">Color: ' + item.color + '</p>' +
+            '<p class="cart-item-price">' + formatRupees(p.price) + '</p>' +
+          '</div>' +
+          '<div class="qty-stepper small">' +
+            '<button type="button" class="qty-minus">−</button>' +
+            '<span>' + item.qty + '</span>' +
+            '<button type="button" class="qty-plus">+</button>' +
+          '</div>' +
+          '<div class="cart-item-total">' + formatRupees(p.price * item.qty) + '</div>' +
+          '<button type="button" class="cart-item-remove" title="Remove">✕</button>' +
+        '</div>'
+      );
+    }).join('');
+
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const subtotal = getCartSubtotal();
+    document.getElementById('sumSubtotal').textContent = formatRupees(subtotal);
+    let total = subtotal;
+    if (appliedCoupon) {
+      const discount = Math.round(subtotal * appliedCoupon / 100);
+      document.getElementById('discountRow').style.display = 'flex';
+      document.getElementById('sumDiscount').textContent = '- ' + formatRupees(discount);
+      total -= discount;
+    } else {
+      document.getElementById('discountRow').style.display = 'none';
+    }
+    document.getElementById('sumTotal').textContent = formatRupees(total);
+    sessionStorage.setItem('ks_checkout_total', total);
+    sessionStorage.setItem('ks_checkout_coupon', appliedCoupon || '');
+  }
+
+  document.getElementById('cartItems').addEventListener('click', function (e) {
+    const row = e.target.closest('.cart-item');
+    if (!row) return;
+    const id = Number(row.dataset.id);
+    const color = row.dataset.color;
+    const item = getCart().find(function (i) { return i.productId === id && i.color === color; });
+    if (!item) return;
+
+    if (e.target.classList.contains('qty-plus')) {
+      updateCartQty(id, color, item.qty + 1);
+      render();
+    } else if (e.target.classList.contains('qty-minus')) {
+      if (item.qty <= 1) { removeFromCart(id, color); } else { updateCartQty(id, color, item.qty - 1); }
+      render();
+    } else if (e.target.classList.contains('cart-item-remove')) {
+      removeFromCart(id, color);
+      render();
+    }
+  });
+
+  document.getElementById('applyCouponBtn').addEventListener('click', function () {
+    const code = document.getElementById('couponInput').value.trim().toUpperCase();
+    const msg = document.getElementById('couponMsg');
+    if (COUPONS[code]) {
+      appliedCoupon = COUPONS[code];
+      msg.textContent = code + ' applied — ' + appliedCoupon + '% off!';
+      msg.className = 'coupon-msg success';
+    } else {
+      appliedCoupon = null;
+      msg.textContent = 'Invalid coupon code.';
+      msg.className = 'coupon-msg error';
+    }
+    updateSummary();
+  });
+
+  document.getElementById('checkoutBtn').addEventListener('click', function () {
+    window.location.href = 'checkout.html';
+  });
+
+  render();
+});
+</script>
+</body>
+</html>

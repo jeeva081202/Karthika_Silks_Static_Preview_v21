@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Karthika Silks</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo-box">
+      <img src="images/logo.png" alt="Karthika Silks" class="logo-img">
+    </a>
+    <div class="checkout-secure-note">🔒 Secure Login</div>
+  </div>
+</header>
+
+<section class="auth-section">
+  <div class="auth-box" id="authBox" data-animate="fade-up">
+    <h1>Welcome Back</h1>
+    <p class="auth-sub">Login to view your orders, wishlist, and saved addresses.</p>
+
+    <div id="loginError" class="form-error-box" style="display:none;"></div>
+
+    <form id="loginForm" class="checkout-form" novalidate>
+      <label>Email Address<input type="email" id="loginEmail" autocomplete="email" required></label>
+      <label>Password
+        <div class="password-field">
+          <input type="password" id="loginPassword" autocomplete="current-password" required>
+          <button type="button" class="toggle-password" data-target="loginPassword">👁</button>
+        </div>
+      </label>
+      <button type="submit" class="btn btn-primary btn-full">Login</button>
+    </form>
+
+    <p class="auth-switch">New to Karthika Silks? <a href="register.html">Create an account</a></p>
+  </div>
+</section>
+
+<script src="js/shop.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  if (getCurrentUser()) { window.location.href = 'account.html'; return; }
+
+  document.querySelectorAll('.toggle-password').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const input = document.getElementById(btn.dataset.target);
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.textContent = show ? '🙈' : '👁';
+    });
+  });
+
+  function showError(message) {
+    const box = document.getElementById('loginError');
+    box.textContent = message;
+    box.style.display = 'block';
+    const authBox = document.getElementById('authBox');
+    authBox.classList.remove('shake');
+    void authBox.offsetWidth;
+    authBox.classList.add('shake');
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+    if (!email || !password) { showError('Please enter both email and password.'); return; }
+
+    const result = loginUser(email, password);
+    if (!result.ok) { showError(result.message); return; }
+
+    document.getElementById('loginError').style.display = 'none';
+    showToast('Logged in successfully');
+    setTimeout(function () { window.location.href = 'account.html'; }, 500);
+  });
+});
+</script>
+</body>
+</html>

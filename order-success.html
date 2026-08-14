@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed | Karthika Silks</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo-box">
+      <img src="images/logo.png" alt="Karthika Silks" class="logo-img">
+    </a>
+  </div>
+</header>
+
+<section class="success-section">
+  <div class="container success-box">
+    <div class="success-check">
+      <svg viewBox="0 0 52 52" width="80" height="80">
+        <circle class="success-circle" cx="26" cy="26" r="24" fill="none"/>
+        <path class="success-tick" fill="none" d="M14 27l7 7 17-17"/>
+      </svg>
+    </div>
+    <h1>Thank You! Your Order Is Confirmed</h1>
+    <p class="order-number">Order Number: <strong id="orderNumber"></strong></p>
+    <p class="success-sub">We've received your order and will start preparing it right away. A confirmation will be sent to you shortly.</p>
+
+    <div class="success-summary" id="successSummary"></div>
+
+    <div class="success-actions">
+      <a href="shop.html" class="btn btn-outline">Continue Shopping</a>
+      <a href="index.html#track-order" class="btn btn-primary">Track Order</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid" style="grid-template-columns:1fr;text-align:center;">
+    <div class="footer-col">
+      <p>Questions about your order? <a href="https://wa.me/919524063679" target="_blank" rel="noopener" style="color:var(--gold-light);">Chat with us on WhatsApp</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 Karthika Silks. All rights reserved.</div>
+</footer>
+
+<script src="js/shop.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const raw = sessionStorage.getItem('ks_last_order');
+  if (!raw) {
+    window.location.href = 'index.html';
+    return;
+  }
+  const order = JSON.parse(raw);
+  document.getElementById('orderNumber').textContent = order.orderNumber;
+
+  document.getElementById('successSummary').innerHTML =
+    '<div class="summary-row"><span>Payment Method</span><span>' +
+      paymentMethodLabel(order.payment) + '</span></div>' +
+    '<div class="summary-row"><span>Deliver To</span><span>' + order.address.city + ', ' + order.address.state + '</span></div>' +
+    '<hr>' +
+    order.items.map(function (i) {
+      return '<div class="summary-row"><span>' + i.name + ' (' + i.color + ') × ' + i.qty + '</span><span>' + formatRupees(i.price * i.qty) + '</span></div>';
+    }).join('') +
+    '<hr>' +
+    '<div class="summary-row total-row"><span>Total Paid</span><span>' + formatRupees(order.total) + '</span></div>';
+});
+</script>
+</body>
+</html>

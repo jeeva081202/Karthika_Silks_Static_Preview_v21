@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | Karthika Silks</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo-box">
+      <img src="images/logo.png" alt="Karthika Silks" class="logo-img">
+    </a>
+    <div class="checkout-secure-note">🔒 Secure Checkout</div>
+  </div>
+</header>
+
+<section class="checkout-section">
+  <div class="container">
+
+    <!-- Step indicator -->
+    <div class="checkout-steps" id="checkoutSteps">
+      <div class="step active" data-step="1"><span class="step-num">1</span><span class="step-label">Address</span></div>
+      <div class="step-line"></div>
+      <div class="step" data-step="2"><span class="step-num">2</span><span class="step-label">Payment</span></div>
+      <div class="step-line"></div>
+      <div class="step" data-step="3"><span class="step-num">3</span><span class="step-label">Review</span></div>
+    </div>
+
+    <div class="checkout-layout">
+      <div class="checkout-main">
+
+        <!-- Step 1: Address -->
+        <div class="checkout-panel active" data-panel="1">
+          <h2>Shipping Address</h2>
+          <form id="addressForm" class="checkout-form" novalidate>
+            <div class="form-row">
+              <label>Full Name<input type="text" id="fullName" required></label>
+              <label>Phone Number<input type="tel" id="phoneNumber" inputmode="numeric" placeholder="10-digit mobile number" required></label>
+            </div>
+            <label>Address Line 1<input type="text" id="line1" required></label>
+            <label>Address Line 2 (optional)<input type="text" id="line2"></label>
+            <div class="form-row">
+              <label>City<input type="text" id="city" required></label>
+              <label>State<input type="text" id="state" required></label>
+            </div>
+            <div class="form-row">
+              <label>Pincode<input type="text" id="pincode" inputmode="numeric" placeholder="6-digit pincode" required></label>
+            </div>
+            <p id="addressError" class="form-error"></p>
+            <button type="submit" class="btn btn-primary btn-full">Continue to Payment</button>
+          </form>
+        </div>
+
+        <!-- Step 2: Payment -->
+        <div class="checkout-panel" data-panel="2">
+          <h2>Payment Method</h2>
+          <p class="payment-security-note">🔒 All payments are encrypted and processed securely via Razorpay. We never store your card details.</p>
+
+          <div class="payment-options">
+            <label class="payment-option active">
+              <input type="radio" name="payment" value="upi" checked>
+              <div class="payment-option-body">
+                <span class="payment-title">UPI</span>
+                <span class="payment-sub">Google Pay · PhonePe · Paytm · BHIM</span>
+              </div>
+              <span class="payment-badge">Recommended</span>
+            </label>
+            <div class="payment-detail" data-detail="upi">
+              <div class="upi-app-row">
+                <span class="upi-chip">Google Pay</span>
+                <span class="upi-chip">PhonePe</span>
+                <span class="upi-chip">Paytm</span>
+                <span class="upi-chip">BHIM</span>
+              </div>
+              <label>UPI ID<input type="text" id="upiId" placeholder="yourname@okhdfcbank"></label>
+            </div>
+
+            <label class="payment-option">
+              <input type="radio" name="payment" value="card">
+              <div class="payment-option-body">
+                <span class="payment-title">Credit / Debit Card</span>
+                <span class="payment-sub">Visa · Mastercard · RuPay · Amex</span>
+              </div>
+            </label>
+            <div class="payment-detail" data-detail="card">
+              <label>Card Number<input type="text" id="cardNumber" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19"></label>
+              <div class="form-row">
+                <label>Expiry (MM/YY)<input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5"></label>
+                <label>CVV<input type="password" id="cardCvv" inputmode="numeric" placeholder="•••" maxlength="3"></label>
+              </div>
+              <label>Name on Card<input type="text" id="cardName" placeholder="As printed on card"></label>
+            </div>
+
+            <label class="payment-option">
+              <input type="radio" name="payment" value="netbanking">
+              <div class="payment-option-body">
+                <span class="payment-title">Net Banking</span>
+                <span class="payment-sub">All major Indian banks supported</span>
+              </div>
+            </label>
+            <div class="payment-detail" data-detail="netbanking">
+              <label>Select Your Bank
+                <select id="bankSelect">
+                  <option>State Bank of India</option>
+                  <option>HDFC Bank</option>
+                  <option>ICICI Bank</option>
+                  <option>Axis Bank</option>
+                  <option>Punjab National Bank</option>
+                  <option>Other Bank</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="payment-option">
+              <input type="radio" name="payment" value="cod">
+              <div class="payment-option-body">
+                <span class="payment-title">Cash on Delivery</span>
+                <span class="payment-sub">Pay in cash when your order arrives</span>
+              </div>
+            </label>
+            <div class="payment-detail" data-detail="cod">
+              <p class="cod-note">💵 Please keep the exact amount ready for the delivery agent. A small COD handling fee may apply for orders under ₹500.</p>
+            </div>
+          </div>
+
+          <div class="checkout-nav-buttons">
+            <button type="button" class="btn btn-outline" id="backToAddress">Back</button>
+            <button type="button" class="btn btn-primary" id="toReviewBtn">Continue to Review</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Review -->
+        <div class="checkout-panel" data-panel="3">
+          <h2>Review Your Order</h2>
+          <div id="reviewItems" class="review-items"></div>
+          <div class="review-block">
+            <h4>Shipping To</h4>
+            <p id="reviewAddress"></p>
+          </div>
+          <div class="review-block">
+            <h4>Payment Method</h4>
+            <p id="reviewPayment"></p>
+          </div>
+          <div class="checkout-nav-buttons">
+            <button type="button" class="btn btn-outline" id="backToPayment">Back</button>
+            <button type="button" class="btn btn-primary btn-place-order" id="placeOrderBtn">Place Order</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sticky order summary -->
+      <aside class="checkout-summary">
+        <h3>Order Summary</h3>
+        <div id="checkoutSummaryItems"></div>
+        <hr>
+        <div class="summary-row"><span>Subtotal</span><span id="coSubtotal">₹ 0</span></div>
+        <div class="summary-row discount-row" id="coDiscountRow" style="display:none;"><span>Discount</span><span id="coDiscount">- ₹ 0</span></div>
+        <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+        <hr>
+        <div class="summary-row total-row"><span>Total</span><span id="coTotal">₹ 0</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script src="js/shop.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const items = getCartDetailed();
+  if (items.length === 0) {
+    window.location.href = 'cart.html';
+    return;
+  }
+
+  const couponPct = Number(sessionStorage.getItem('ks_checkout_coupon')) || 0;
+  const subtotal = getCartSubtotal();
+  const discount = couponPct ? Math.round(subtotal * couponPct / 100) : 0;
+  const total = subtotal - discount;
+
+  function renderSummary(containerId) {
+    document.getElementById(containerId).innerHTML = items.map(function (item) {
+      return '<div class="mini-item"><div class="mini-thumb ' + item.product.pattern + '"></div>' +
+        '<div class="mini-info"><span>' + item.product.name + '</span>' +
+        '<span class="mini-meta">' + item.color + ' × ' + item.qty + '</span></div>' +
+        '<span class="mini-price">' + formatRupees(item.product.price * item.qty) + '</span></div>';
+    }).join('');
+  }
+  renderSummary('checkoutSummaryItems');
+
+  document.getElementById('coSubtotal').textContent = formatRupees(subtotal);
+  document.getElementById('coTotal').textContent = formatRupees(total);
+  if (discount > 0) {
+    document.getElementById('coDiscountRow').style.display = 'flex';
+    document.getElementById('coDiscount').textContent = '- ' + formatRupees(discount);
+  }
+
+  /* ---- Step navigation ---- */
+  function goToStep(n) {
+    document.querySelectorAll('.checkout-panel').forEach(function (p) {
+      p.classList.toggle('active', p.dataset.panel === String(n));
+    });
+    document.querySelectorAll('.step').forEach(function (s) {
+      const stepNum = Number(s.dataset.step);
+      s.classList.toggle('active', stepNum === n);
+      s.classList.toggle('done', stepNum < n);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  let addressData = {};
+
+  document.getElementById('addressForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const errorEl = document.getElementById('addressError');
+    const name = document.getElementById('fullName').value.trim();
+    const phoneRaw = document.getElementById('phoneNumber').value.trim();
+    const phone = phoneRaw.replace(/\D/g, '').slice(-10);
+    const line1 = document.getElementById('line1').value.trim();
+    const city = document.getElementById('city').value.trim();
+    const state = document.getElementById('state').value.trim();
+    const pincode = document.getElementById('pincode').value.trim().replace(/\D/g, '');
+
+    if (!name) { errorEl.textContent = 'Please enter your full name.'; return; }
+    if (phone.length !== 10) { errorEl.textContent = 'Please enter a valid 10-digit phone number.'; return; }
+    if (!line1) { errorEl.textContent = 'Please enter your address.'; return; }
+    if (!city || !state) { errorEl.textContent = 'Please enter your city and state.'; return; }
+    if (pincode.length !== 6) { errorEl.textContent = 'Please enter a valid 6-digit pincode.'; return; }
+
+    errorEl.textContent = '';
+    addressData = {
+      name: name,
+      phone: phone,
+      line1: line1,
+      line2: document.getElementById('line2').value.trim(),
+      city: city,
+      state: state,
+      pincode: pincode
+    };
+    goToStep(2);
+  });
+
+  /* ---- Payment method selection + animated detail panels ---- */
+  function updatePaymentDetailPanels() {
+    const selected = document.querySelector('input[name="payment"]:checked').value;
+    document.querySelectorAll('.payment-detail').forEach(function (panel) {
+      panel.classList.toggle('open', panel.dataset.detail === selected);
+    });
+  }
+  document.querySelectorAll('.payment-option').forEach(function (opt) {
+    opt.addEventListener('click', function () {
+      document.querySelectorAll('.payment-option').forEach(function (o) { o.classList.remove('active'); });
+      opt.classList.add('active');
+      opt.querySelector('input').checked = true;
+      updatePaymentDetailPanels();
+    });
+  });
+  updatePaymentDetailPanels();
+
+  document.getElementById('backToAddress').addEventListener('click', function () { goToStep(1); });
+  document.getElementById('backToPayment').addEventListener('click', function () { goToStep(2); });
+
+  const paymentLabels = {
+    upi: 'UPI',
+    card: 'Credit / Debit Card',
+    netbanking: 'Net Banking',
+    cod: 'Cash on Delivery'
+  };
+
+  document.getElementById('toReviewBtn').addEventListener('click', function () {
+    document.getElementById('reviewAddress').textContent =
+      addressData.name + ', ' + addressData.line1 + (addressData.line2 ? ', ' + addressData.line2 : '') +
+      ', ' + addressData.city + ', ' + addressData.state + ' - ' + addressData.pincode + ' | ' + addressData.phone;
+
+    const paymentValue = document.querySelector('input[name="payment"]:checked').value;
+    let paymentDetailText = paymentLabels[paymentValue];
+    if (paymentValue === 'upi') {
+      const upiId = document.getElementById('upiId').value.trim();
+      if (upiId) paymentDetailText += ' (' + upiId + ')';
+    } else if (paymentValue === 'card') {
+      const cardNum = document.getElementById('cardNumber').value.replace(/\s/g, '');
+      if (cardNum.length >= 4) paymentDetailText += ' ending in ' + cardNum.slice(-4);
+    } else if (paymentValue === 'netbanking') {
+      paymentDetailText += ' — ' + document.getElementById('bankSelect').value;
+    }
+    document.getElementById('reviewPayment').textContent = paymentDetailText;
+
+    renderSummary('reviewItems');
+    goToStep(3);
+  });
+
+  document.getElementById('placeOrderBtn').addEventListener('click', function () {
+    const orderNumber = generateOrderNumber();
+    const paymentValue = document.querySelector('input[name="payment"]:checked').value;
+    const orderRecord = {
+      orderNumber: orderNumber,
+      total: total,
+      payment: paymentValue,
+      address: addressData,
+      items: items.map(function (i) { return { name: i.product.name, color: i.color, qty: i.qty, price: i.product.price }; })
+    };
+    sessionStorage.setItem('ks_last_order', JSON.stringify(orderRecord));
+    saveOrderToHistory(orderRecord); // only persists if the customer is logged in
+    localStorage.removeItem(CART_KEY);
+    window.location.href = 'order-success.html';
+  });
+});
+</script>
+</body>
+</html>

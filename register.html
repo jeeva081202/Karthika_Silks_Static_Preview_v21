@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | Karthika Silks</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="logo-box">
+      <img src="images/logo.png" alt="Karthika Silks" class="logo-img">
+    </a>
+    <div class="checkout-secure-note">🔒 Secure Registration</div>
+  </div>
+</header>
+
+<section class="auth-section">
+  <div class="auth-box" id="authBox" data-animate="fade-up">
+    <h1>Create Your Account</h1>
+    <p class="auth-sub">Join Karthika Silks for faster checkout and order tracking.</p>
+
+    <div id="regError" class="form-error-box" style="display:none;"></div>
+
+    <form id="registerForm" class="checkout-form" novalidate>
+      <label>Full Name<input type="text" id="regName" autocomplete="name" required></label>
+      <label>Email Address<input type="email" id="regEmail" autocomplete="email" required></label>
+      <label>Phone Number<input type="tel" id="regPhone" autocomplete="tel" inputmode="numeric" placeholder="10-digit mobile number" required></label>
+      <label>Password
+        <div class="password-field">
+          <input type="password" id="regPassword" autocomplete="new-password" required>
+          <button type="button" class="toggle-password" data-target="regPassword">👁</button>
+        </div>
+      </label>
+      <label>Confirm Password
+        <div class="password-field">
+          <input type="password" id="regConfirm" autocomplete="new-password" required>
+          <button type="button" class="toggle-password" data-target="regConfirm">👁</button>
+        </div>
+      </label>
+      <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="login.html">Login here</a></p>
+  </div>
+</section>
+
+<script src="js/shop.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  if (getCurrentUser()) { window.location.href = 'account.html'; return; }
+
+  // Password show/hide toggles
+  document.querySelectorAll('.toggle-password').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const input = document.getElementById(btn.dataset.target);
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.textContent = show ? '🙈' : '👁';
+    });
+  });
+
+  function showError(message) {
+    const box = document.getElementById('regError');
+    box.textContent = message;
+    box.style.display = 'block';
+    const authBox = document.getElementById('authBox');
+    authBox.classList.remove('shake');
+    void authBox.offsetWidth; // restart animation
+    authBox.classList.add('shake');
+  }
+
+  document.getElementById('registerForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const phoneRaw = document.getElementById('regPhone').value.trim();
+    const phone = phoneRaw.replace(/\D/g, '').slice(-10); // keep last 10 digits, strip spaces/+91/dashes
+    const password = document.getElementById('regPassword').value;
+    const confirm = document.getElementById('regConfirm').value;
+
+    if (!name) { showError('Please enter your full name.'); return; }
+    if (!email.includes('@') || !email.includes('.')) { showError('Please enter a valid email address.'); return; }
+    if (phone.length !== 10) { showError('Please enter a valid 10-digit phone number.'); return; }
+    if (password.length < 6) { showError('Password must be at least 6 characters.'); return; }
+    if (password !== confirm) { showError('Passwords do not match.'); return; }
+
+    const result = registerUser({ name: name, email: email, phone: phone, password: password });
+    if (!result.ok) { showError(result.message); return; }
+
+    document.getElementById('regError').style.display = 'none';
+    showToast('Account created — welcome!');
+    setTimeout(function () { window.location.href = 'account.html'; }, 600);
+  });
+});
+</script>
+</body>
+</html>
